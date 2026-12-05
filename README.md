@@ -113,6 +113,39 @@ Full World Model controller driving on an unseen track (episode reward 382.0):
   <img src="images/full_model_gameplay.gif" alt="Full World Model gameplay" width="360">
 </p>
 
+## Effect of data size: 50 vs 100 vs 300 vs 1,000 episodes
+
+Before the final 1,000-episode run we trained the same pipeline on **50, 100 and 300** random-policy episodes.
+The demo videos of all four runs are compared below. The 100, 300 and 1,000 videos show the same three panels
+(real frame, VAE reconstruction, MDN-RNN prediction) with the cumulative reward drawn on every frame; the 50-episode
+video only records the raw environment.
+
+![Final frame of each demo video](images/episode_size_final_frames.png)
+
+![Demo episode reward by data-collection size](images/episode_size_reward_curve.png)
+
+| Data collected | Demo length | Reward at step ~500 | Final reward | What the car does |
+|---|---|---|---|---|
+| 50 episodes | 1,000 steps | below 0 | below 0 | Drives slowly to the first corner and stalls there; the score only goes down |
+| 100 episodes | 500 steps | 22.8 | 22.8 | Follows the road for ~100 steps (peak 62.4), then leaves the track and rolls on grass |
+| 300 episodes | 500 steps | 396.0 | 396.0 | Drives cleanly up to ~step 380 (peak 405.6), then misses a corner |
+| **1,000 episodes** | 1,000 steps | 344.8 | **715.3** | Stays on the track for the full 1,000 steps and keeps collecting reward |
+
+**What the comparison shows**
+
+- **50 → 100 → 300:** more data gives a VAE that reconstructs the road more clearly and a controller that stays
+  on the track for longer. With 50 episodes the agent never gets past the first corner.
+- **300 vs 1,000:** in the first 500 steps the 300-episode run actually scores a bit higher (396 vs 345), but it
+  leaves the track at ~step 380 and stops improving. The 1,000-episode run is slower at the start but *consistent*:
+  it never leaves the road, and doubles its score over the second half of the episode.
+- These are **single demo episodes**, so they show the trend, not a precise ranking. Only the 1,000-episode run has
+  the 30-seed evaluation in the Results table above.
+- Reward values were read from the frame overlays of each video. The 50-episode video has no overlay, so only its
+  sign (negative) is reported.
+
+Videos: [`50 episode.mp4`](videos/50%20episode.mp4) · [`100 episode.mp4`](videos/100%20episode.mp4) ·
+[`300 episode.mp4`](videos/300%20episode.mp4) · [`1,000 episodes`](videos/world_model_visual_demo_full.mp4)
+
 ## How to run
 
 The notebook is written for **Kaggle** (a GPU is strongly recommended).

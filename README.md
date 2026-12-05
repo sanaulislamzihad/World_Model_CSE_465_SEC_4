@@ -10,4 +10,40 @@ The agent learns a compact model of its world from raw pixels:
 - **M (Memory)** — an MDN-RNN (LSTM + mixture density head) that predicts the next latent state from `z` and the action.
 - **C (Controller)** — a tiny linear policy trained with CMA-ES that drives the car using `z` (and the RNN hidden state `h`).
 
-> Work in progress — code, results and figures are added in the following commits.
+All code lives in a single Kaggle notebook: [`cse465-project.ipynb`](cse465-project.ipynb).
+
+## Pipeline
+
+```
+ 1. Collect data      1,000 random-policy episodes × 280 steps  →  281,000 frames (64×64 RGB)
+ 2. Train V (VAE)     frame → z (32-d)                            7 epochs
+ 3. Encode dataset    every frame → (μ, log σ²)
+ 4. Train M (MDN-RNN) (z_t, a_t) → p(z_{t+1})                     8 epochs, sequences of 20
+ 5. Train C (CMA-ES)  [z] or [z, h] → action                      30 generations × 12 candidates × 3 trials
+ 6. Evaluate          30 held-out seeds, up to 1,000 steps each
+```
+
+## Model details
+
+| Component | Architecture | Parameters |
+|---|---|---|
+| **VAE** | 4 × Conv2d (32→64→128→256, k=4, s=2) → μ, log σ² (32-d) → 4 × ConvTranspose2d → Sigmoid | 4,348,547 |
+| **MDN-RNN** | LSTM (input 32 + 3, hidden 256) → Gaussian mixture head (5 components per latent dim) | 423,392 |
+| **Controller (VAE-only)** | `a = tanh(W·z + b)` | 99 |
+| **Controller (Full World Model)** | `a = tanh(W·[z, h] + b)` | 867 |
+
+The controller outputs `[steering, gas, brake]`; gas and brake are rescaled from `[-1, 1]` to `[0, 1]`.
+
+## Configuration
+
+| Setting | Value |
+|---|---|
+| Environment | `CarRacing-v3` (continuous actions) |
+| Image size | 64 × 64 × 3 |
+| Latent size `z` / RNN hidden `h` | 32 / 256 |
+| Mixture components | 5 |
+| Batch size | 128 (VAE), 64 (MDN-RNN) |
+| Optimizer | Adam (VAE lr 1e-3, MDN-RNN lr 5e-4) |
+| CMA-ES | 30 generations, population 12, 3 trials per candidate |
+| Seed | 2026 |
+| Hardware | Kaggle GPU (CUDA), PyTorch 2.11 |

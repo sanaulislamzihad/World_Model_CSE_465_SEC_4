@@ -14,7 +14,8 @@ The agent learns a compact model of its world from raw pixels:
   <img src="images/world_model_demo.gif" alt="Real environment vs VAE reconstruction vs MDN-RNN prediction" width="720">
 </p>
 
-All code lives in a single Kaggle notebook: [`cse465-project.ipynb`](cse465-project.ipynb).
+The final 1,000-episode run is in [`CSE465_1000_episodes.ipynb`](CSE465_1000_episodes.ipynb). The earlier runs are in
+[`CSE465_50_episodes.ipynb`](CSE465_50_episodes.ipynb) and [`CSE465_300_episodes.ipynb`](CSE465_300_episodes.ipynb).
 
 ## Pipeline
 
@@ -150,7 +151,7 @@ Videos: [`50 episode.mp4`](videos/50%20episode.mp4) · [`100 episode.mp4`](video
 
 The notebook is written for **Kaggle** (a GPU is strongly recommended).
 
-1. Upload `cse465-project.ipynb` to Kaggle and choose a **GPU** accelerator.
+1. Upload `CSE465_1000_episodes.ipynb` to Kaggle and choose a **GPU** accelerator.
 2. Turn **Internet on** — the first cells install `gymnasium[box2d]==1.3.0`, `cma`, `imageio` and `opencv-python-headless`.
 3. Make sure there are several GB of free output storage (the frame memmap alone is about 3.3 GB).
 4. Run all cells. Outputs go to `/kaggle/working/worldmodels_carracing_1000ep_v1/`.
@@ -171,7 +172,9 @@ pip install "gymnasium[box2d]==1.3.0" "cma>=4,<5" "imageio>=2.34" imageio-ffmpeg
 
 ```
 .
-├── cse465-project.ipynb   # full pipeline: data collection, VAE, MDN-RNN, CMA-ES, evaluation, demo
+├── CSE465_1000_episodes.ipynb   # final run: data collection, VAE, MDN-RNN, CMA-ES, evaluation, demo
+├── CSE465_300_episodes.ipynb    # earlier 300-episode run
+├── CSE465_50_episodes.ipynb     # earlier 50-episode run
 ├── CSE465_Project_Report.docx   # project report
 ├── images/                # figures, GIFs and the episode-size comparison
 └── videos/                # demo videos for the 50, 100, 300 and 1,000 episode runs

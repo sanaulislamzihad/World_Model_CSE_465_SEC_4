@@ -47,3 +47,16 @@ The controller outputs `[steering, gas, brake]`; gas and brake are rescaled from
 | CMA-ES | 30 generations, population 12, 3 trials per candidate |
 | Seed | 2026 |
 | Hardware | Kaggle GPU (CUDA), PyTorch 2.11 |
+
+## Vision model (VAE)
+
+The raw 96×96 CarRacing observation is resized to 64×64 before it is fed to the VAE.
+
+<p align="center">
+  <img src="images/carracing_sample_frame.png" alt="Preprocessed CarRacing frame" width="280">
+</p>
+
+Top row: real frames. Bottom row: VAE reconstructions from the 32-d latent mean. The VAE keeps the road shape,
+car position and dashboard bars, but blurs fine details such as grass tiles and red-white curbs.
+
+![VAE reconstructions](images/vae_reconstructions.png)

@@ -69,3 +69,26 @@ car position and dashboard bars, but blurs fine details such as grass tiles and 
 | MDN-RNN NLL | 40.13 | **34.91** (epoch 8) |
 
 ![VAE and MDN-RNN learning curves](images/learning_curves.png)
+
+## Controller training (CMA-ES)
+
+Best training reward per generation. Both controllers are optimized in the real CarRacing environment.
+
+![CMA-ES training](images/cma_es_training.png)
+
+## Results
+
+Evaluation on **30 held-out seeds** (up to 1,000 steps per episode), compared with the numbers reported in the paper:
+
+| Method | Paper (CarRacing-v0) | Ours (CarRacing-v3) |
+|---|---|---|
+| VAE-only | 632 ± 251 | **450.9 ± 272.1** |
+| VAE + hidden layer | 788 ± 141 | not run |
+| Full World Model (VAE + MDN-RNN) | 906 ± 21 | **335.4 ± 188.7** |
+
+Best single episodes: **382.0** (recorded GIF run) and **715.2** (500-frame demo video run) with the Full World Model controller.
+
+Our scores are lower than the paper's because of a much smaller compute budget: 1,000 rollouts instead of 10,000,
+only 7 / 8 epochs for V / M, and 30 CMA-ES generations with population 12 instead of a population of 64 trained for
+hundreds of generations. With this short search, the larger 867-parameter controller has not yet caught up with the
+99-parameter VAE-only controller on the held-out seeds.

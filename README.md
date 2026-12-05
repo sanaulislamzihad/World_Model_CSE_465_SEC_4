@@ -10,6 +10,10 @@ The agent learns a compact model of its world from raw pixels:
 - **M (Memory)** — an MDN-RNN (LSTM + mixture density head) that predicts the next latent state from `z` and the action.
 - **C (Controller)** — a tiny linear policy trained with CMA-ES that drives the car using `z` (and the RNN hidden state `h`).
 
+<p align="center">
+  <img src="images/world_model_demo.gif" alt="Real environment vs VAE reconstruction vs MDN-RNN prediction" width="720">
+</p>
+
 All code lives in a single Kaggle notebook: [`cse465-project.ipynb`](cse465-project.ipynb).
 
 ## Pipeline
@@ -92,3 +96,19 @@ Our scores are lower than the paper's because of a much smaller compute budget: 
 only 7 / 8 epochs for V / M, and 30 CMA-ES generations with population 12 instead of a population of 64 trained for
 hundreds of generations. With this short search, the larger 867-parameter controller has not yet caught up with the
 99-parameter VAE-only controller on the held-out seeds.
+
+## Visual demo: real vs reconstructed vs predicted
+
+Each panel shows, side by side, the **real environment frame**, the **VAE reconstruction** of that frame, and the
+**MDN-RNN one-step prediction** of the next latent state decoded back to pixels, while the trained Full World Model
+controller drives.
+
+![Real vs VAE reconstruction vs MDN-RNN prediction](images/real_vs_recon_vs_prediction.png)
+
+The full 500-frame demo video is in [`videos/world_model_visual_demo_full.mp4`](videos/world_model_visual_demo_full.mp4).
+
+Full World Model controller driving on an unseen track (episode reward 382.0):
+
+<p align="center">
+  <img src="images/full_model_gameplay.gif" alt="Full World Model gameplay" width="360">
+</p>

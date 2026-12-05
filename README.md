@@ -172,8 +172,9 @@ pip install "gymnasium[box2d]==1.3.0" "cma>=4,<5" "imageio>=2.34" imageio-ffmpeg
 ```
 .
 ├── cse465-project.ipynb   # full pipeline: data collection, VAE, MDN-RNN, CMA-ES, evaluation, demo
-├── images/                # figures and GIFs exported from the notebook outputs
-└── videos/                # real vs reconstructed vs predicted demo video
+├── CSE465_Project_Report.docx   # project report
+├── images/                # figures, GIFs and the episode-size comparison
+└── videos/                # demo videos for the 50, 100, 300 and 1,000 episode runs
 ```
 
 ## Limitations

@@ -112,3 +112,46 @@ Full World Model controller driving on an unseen track (episode reward 382.0):
 <p align="center">
   <img src="images/full_model_gameplay.gif" alt="Full World Model gameplay" width="360">
 </p>
+
+## How to run
+
+The notebook is written for **Kaggle** (a GPU is strongly recommended).
+
+1. Upload `cse465-project.ipynb` to Kaggle and choose a **GPU** accelerator.
+2. Turn **Internet on** — the first cells install `gymnasium[box2d]==1.3.0`, `cma`, `imageio` and `opencv-python-headless`.
+3. Make sure there are several GB of free output storage (the frame memmap alone is about 3.3 GB).
+4. Run all cells. Outputs go to `/kaggle/working/worldmodels_carracing_1000ep_v1/`.
+5. If the session stops, rerun the notebook with the same output folder — data collection, VAE, MDN-RNN and CMA-ES
+   all resume from their saved checkpoints.
+
+The last cell writes a reproducibility manifest and a compact artifact ZIP (checkpoints, histories, plots,
+evaluation results).
+
+To run locally instead, use **Python 3.11** (Box2D wheels are not available for every newer Python version) and change
+`ROOT` in the setup cell to a local folder:
+
+```bash
+pip install "gymnasium[box2d]==1.3.0" "cma>=4,<5" "imageio>=2.34" imageio-ffmpeg opencv-python-headless torch matplotlib pandas tqdm
+```
+
+## Repository structure
+
+```
+.
+├── cse465-project.ipynb   # full pipeline: data collection, VAE, MDN-RNN, CMA-ES, evaluation, demo
+├── images/                # figures and GIFs exported from the notebook outputs
+└── videos/                # real vs reconstructed vs predicted demo video
+```
+
+## Limitations
+
+- The controller is trained in the **real** environment, not inside the learned "dream" — dream training was out of scope.
+- The MDN-RNN demo shows a **one-step** latent prediction, not a long multi-step rollout.
+- The compute budget is far smaller than in the paper, so the scores are not directly comparable
+  (`CarRacing-v3` also differs slightly from the paper's `CarRacing-v0`).
+
+## References
+
+- D. Ha and J. Schmidhuber, "World Models," 2018. [arXiv:1803.10122](https://arxiv.org/abs/1803.10122) · [worldmodels.github.io](https://worldmodels.github.io/)
+- N. Hansen, "The CMA Evolution Strategy: A Tutorial," 2016. [arXiv:1604.00772](https://arxiv.org/abs/1604.00772)
+- [Gymnasium CarRacing documentation](https://gymnasium.farama.org/environments/box2d/car_racing/)

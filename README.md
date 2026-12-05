@@ -60,3 +60,12 @@ Top row: real frames. Bottom row: VAE reconstructions from the 32-d latent mean.
 car position and dashboard bars, but blurs fine details such as grass tiles and red-white curbs.
 
 ![VAE reconstructions](images/vae_reconstructions.png)
+
+## Training curves
+
+| Model | Epoch 1 | Final epoch |
+|---|---|---|
+| VAE loss (recon + KL) | 52.39 | **29.11** (epoch 7) |
+| MDN-RNN NLL | 40.13 | **34.91** (epoch 8) |
+
+![VAE and MDN-RNN learning curves](images/learning_curves.png)
